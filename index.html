@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staycierge | The Future of Hospitality</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                navy: '#0f172a',
+                accent: '#C5A07E',
+                gold: '#E2B182',
+                slate: '#64748b'
+              }
+            },
+            fontFamily: {
+              sans: ['"Inter"', 'sans-serif'],
+              display: ['"Instrument Sans"', 'sans-serif'],
+              logo: ['"Inter"', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --glass-bg: rgba(255, 255, 255, 0.45);
+        --glass-border: rgba(255, 255, 255, 0.7);
+        --crystal-shadow: rgba(0, 0, 0, 0.05);
+      }
+      body {
+        background-color: #ffffff;
+        color: #0f172a;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+        font-family: 'Inter', sans-serif;
+      }
+      h1, h2, h3, h4 {
+        font-family: 'Instrument Sans', sans-serif;
+      }
+      /* Performance Optimized Glass */
+      .liquid-glass {
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px) saturate(160%);
+        -webkit-backdrop-filter: blur(12px) saturate(160%);
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 15px 30px -5px var(--crystal-shadow);
+        will-change: backdrop-filter;
+      }
+      .studio-bg {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        background: #fcfdfe;
+        overflow: hidden;
+      }
+      .aura {
+        position: absolute;
+        width: 80vw;
+        height: 80vw;
+        border-radius: 50%;
+        filter: blur(100px);
+        opacity: 0.3;
+        animation: aura-move 25s infinite alternate ease-in-out;
+      }
+      .aura-1 { background: #E2B182; top: -15%; left: -15%; }
+      .aura-2 { background: #CBD5E1; bottom: -15%; right: -15%; animation-delay: -7s; }
+      @keyframes aura-move {
+        from { transform: translate(0, 0) scale(1); }
+        to { transform: translate(5%, 5%) scale(1.1); }
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px) scale(0.99);
+        transition: opacity 0.8s cubic-bezier(0.2, 1, 0.3, 1), transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+        will-change: transform, opacity;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      .text-apple {
+        background: linear-gradient(180deg, #020617 0%, #334155 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      ::selection { background: #0f172a; color: #fff; }
+      ::-webkit-scrollbar { width: 5px; }
+      ::-webkit-scrollbar-thumb { background: #0f172a11; border-radius: 10px; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "lucide-react": "https://esm.sh/lucide-react@0.460.0?deps=react@19.0.0",
+    "react-router-dom": "https://esm.sh/react-router-dom@6.28.0?deps=react@19.0.0,react-dom@19.0.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
